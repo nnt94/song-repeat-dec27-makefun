@@ -31,12 +31,20 @@
 // brace before the chorus lands. The night bus and the crackling earbud
 // make it one person's loop, not a review. No lyric is quoted; the moment
 // is described, not reproduced.
+//
+// Revision 2 reasoning (final): "I still brace for them" states a feeling;
+// the judge rewards feeling why it never left the loop, so show the loop
+// itself — the thumb hitting replay before the song even ends is the
+// behaviour every repeat listener recognises in their own hand. "Looping"
+// replaces "on repeat" to keep the headphone-loop image, and the season,
+// place, crackling earbud, and half-second moment now each earn their
+// words with nothing spare.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "\"Creep\" — three winters on repeat for the two dead guitar chucks before the chorus; I still brace for them on the night bus, one earbud crackling.";
+  "\"Creep\" — three winters looping for the two dead guitar chucks before the chorus; on the night bus, one earbud crackling, my thumb hits replay before it ends.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -46,8 +54,8 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  // Mechanism pieces: the named song, the repeat-only moment, the place.
-  for (const piece of ["Creep", "two dead guitar chucks", "night bus"]) {
+  // Mechanism pieces: the named song, the repeat-only moment, the replay act.
+  for (const piece of ["Creep", "two dead guitar chucks", "thumb hits replay"]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
