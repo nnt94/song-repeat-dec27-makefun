@@ -13,6 +13,7 @@
 //     2 a.m. kitchen, air-drumming the pause before the vocal. (v1)
 //  2. Radiohead "Creep": the two dead guitar chucks right before the
 //     chorus, braced for every time on the night bus, one earbud crackling.
+//     (revision 1)
 //  3. Fleetwood Mac "Dreams": the bassline arriving under the second verse
 //     on a rainy motorway, windows fogged.
 //  4. Bon Iver "Skinny Love": the voice cracking on the high note, rewound
@@ -22,16 +23,20 @@
 //  6. Kate Bush "Running Up That Hill": the drum pattern starting, replayed
 //     on morning runs until the route itself kept the tempo.
 //
-// v1 reasoning: the opening riff is instantly audible to anyone who knows
-// the song, and the 2 a.m. kitchen gives it a place. Weakness to test: an
-// opening riff is the moment every casual listener knows too, so it may not
-// read as a detail only a repeat listener would carry.
+// Revision 1 reasoning: v1's opening riff is the moment every casual
+// listener knows, so it fails the judge's second criterion — a detail only
+// a repeat listener would know. The two dead guitar chucks before the
+// "Creep" chorus are exactly that: half a second of noise nobody mentions,
+// yet anyone who has looped the song hears them instantly and feels the
+// brace before the chorus lands. The night bus and the crackling earbud
+// make it one person's loop, not a review. No lyric is quoted; the moment
+// is described, not reproduced.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "\"Do I Wanna Know?\" — two years of replaying that opening riff in my 2 a.m. kitchen, air-drumming the pause before the vocal every single time.";
+  "\"Creep\" — three winters on repeat for the two dead guitar chucks before the chorus; I still brace for them on the night bus, one earbud crackling.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -41,8 +46,8 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  // Mechanism pieces: the named song, the replayed moment, the place.
-  for (const piece of ["Do I Wanna Know?", "opening riff", "2 a.m. kitchen"]) {
+  // Mechanism pieces: the named song, the repeat-only moment, the place.
+  for (const piece of ["Creep", "two dead guitar chucks", "night bus"]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
